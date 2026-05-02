@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peter Knauf – Digital Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --dark: #0F0F0F;
+      --dark2: #1A1A1A;
+      --light: #F5F0E8;
+      --gray: #888;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15,15,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    nav a {
+      color: var(--gray);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--gray);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* LOCATION BADGE */
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* SERVICES */
+    .section {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .service-card {
+      background: var(--dark2);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+
+    .service-card:hover { background: #1F1F1F; }
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+    .about-section {
+      padding: 6rem 2.5rem;
+      background: var(--dark2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    .about-text p {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    /* APP SECTION */
+    .app-section {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .app-card {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.02) 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 4rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: 'BALD VERFÜGBAR';
+      position: absolute;
+      top: 1.5rem; right: -2rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 3rem;
+      transform: rotate(45deg);
+    }
+
+    .app-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+
+    .app-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .app-card p {
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .currency-preview {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .currency-tag {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.5rem 1.2rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 6rem 2.5rem;
+      background: var(--dark2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .contact-item span:first-child {
+      color: var(--gold);
+      font-size: 1.1rem;
+      width: 1.5rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 1rem 1.2rem;
+      color: var(--light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      opacity: 0.6;
+    }
+
+    /* DIVIDER */
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .about-inner,
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .section { padding: 4rem 1.5rem; }
+      .about-section,
+      .contact-section { padding: 4rem 1.5rem; }
+      .app-card { padding: 2.5rem 1.5rem; }
+      .btn-outline { margin-left: 0; margin-top: 1rem; display: block; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Peter Knauf</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">Über mich</a>
+      <a href="#app">App</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="location-badge">📍 Pattaya, Thailand &nbsp;·&nbsp; 🇩🇪 Deutschland</div>
+      <div class="hero-tag">Digital Services</div>
+      <h1>Peter Knauf –<br><span>Digital &amp; International</span></h1>
+      <p class="hero-desc">
+        Unternehmer, Digitalnomade und App-Entwickler.<br>
+        Spezialisiert auf digitale Lösungen für Expats, internationale Geschäfte und smarte Tools für den Alltag zwischen Europa und Asien.
+      </p>
+      <a href="#kontakt" class="btn-primary">Kontakt aufnehmen</a>
+      <a href="#app" class="btn-outline">Zur App</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <div id="services">
+    <div class="section fade-up">
+      <div class="section-label">Was ich anbiete</div>
+      <h2>Digital Services<br>für internationale Märkte</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <div class="service-title">App-Entwicklung</div>
+          <p class="service-desc">Einfache, nützliche Apps für Expats und internationale Nutzer. Fokus auf Android und iOS, entwickelt mit modernen Tools.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💱</div>
+          <div class="service-title">Währungstools</div>
+          <p class="service-desc">Smarte Währungsrechner und Finanztools speziell für Deutsche in Thailand und anderen asiatischen Ländern.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌏</div>
+          <div class="service-title">Expat-Lösungen</div>
+          <p class="service-desc">Digitale Helfer für das Leben als Expat: Dokumentenmanagement, Behördenwege, und praktische Alltagstools.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛒</div>
+          <div class="service-title">E-Commerce</div>
+          <p class="service-desc">Online-Handel über Plattformen wie Amazon FBA. Produkte für Haushalt, Tier und Wellness auf internationalen Märkten.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="fade-up">
+        <div class="section-label">Über mich</div>
+        <h2>Deutsch.<br>Digital.<br>International.</h2>
+        <div class="gold-divider"></div>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-number">DE</div>
+            <div class="stat-label">Unternehmensstandort</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">TH</div>
+            <div class="stat-label">Lebensmittelpunkt</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Aktive Projekte</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Digital erreichbar</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text fade-up">
+        <p>Ich bin Peter Knauf — Unternehmer mit deutschen Wurzeln und Lebensmittelpunkt in Pattaya, Thailand. Als Digitalnomade verbinde ich die Stärken zweier Welten: deutsche Zuverlässigkeit und die Dynamik Südostasiens.</p>
+        <p>Meine Projekte entstehen aus echten Bedürfnissen: Tools die ich selbst täglich brauche, Lösungen die anderen Expats das Leben erleichtern, und digitale Produkte die international funktionieren.</p>
+        <p>Von E-Commerce über App-Entwicklung bis hin zu digitalen Finanztools — ich baue was gebraucht wird.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app">
+    <div class="app-section fade-up">
+      <div class="section-label" style="justify-content:center">Meine App</div>
+      <h2 style="margin-bottom:2rem">THB ↔ EUR<br>Währungsrechner</h2>
+      <div class="app-card">
+        <div class="app-icon">💱</div>
+        <h3>Thailand Währungsrechner</h3>
+        <div class="currency-preview">
+          <span class="currency-tag">🇹🇭 THB</span>
+          <span style="color:var(--gold); font-size:1.5rem">⇄</span>
+          <span class="currency-tag">🇪🇺 EUR</span>
+        </div>
+        <p>Der einfachste Weg für Deutsche in Thailand, Baht in Euro umzurechnen — und umgekehrt. Mit Live-Kursen, klarem Design und direktem Link zum günstigsten Geldtransfer.</p>
+        <a href="#kontakt" class="btn-primary">Benachrichtigt werden</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="kontakt">
+    <div class="contact-inner">
+      <div class="fade-up">
+        <div class="section-label">Kontakt</div>
+        <h2>Lass uns reden.</h2>
+        <p>Ob Kooperation, Fragen zu meinen Services oder einfach ein Austausch unter Expats — ich freue mich über jede Nachricht.</p>
+        <div class="contact-item">
+          <span>📍</span>
+          <span>Arcadia Beach Resort, Pattaya, Thailand</span>
+        </div>
+        <div class="contact-item">
+          <span>📱</span>
+          <span>+66 96 2961811 (Thailand)</span>
+        </div>
+        <div class="contact-item">
+          <span>📱</span>
+          <span>+49 173 7486321 (Deutschland / WhatsApp)</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <form class="contact-form" onsubmit="return false;">
+          <input type="text" placeholder="Dein Name">
+          <input type="email" placeholder="Deine E-Mail">
+          <input type="text" placeholder="Betreff">
+          <textarea rows="5" placeholder="Deine Nachricht..."></textarea>
+          <button type="submit" class="btn-primary" style="border:none; cursor:pointer; text-align:center;">Nachricht senden</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Peter Knauf</div>
+    <p>© 2026 Peter Knauf – Digital Services · Einzelunternehmen · Deutschland</p>
+    <p>Pattaya, Thailand</p>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
